@@ -1,0 +1,209 @@
+{
+  "id": "c7a0014b-2959-46df-8dab-198cfbc2b92b",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "NewApiSubmitVideoTask",
+      "pos": [
+        100,
+        120
+      ],
+      "size": [
+        450,
+        545
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NewApiSubmitVideoTask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "sora-2",
+        "A white paper boat floats down a narrow stream. The camera follows it gently from above, soft morning light, no text.",
+        "9:16",
+        "auto",
+        "auto",
+        false,
+        "",
+        false,
+        3,
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key": "",
+        "model": "sora-2",
+        "prompt": "A white paper boat floats down a narrow stream. The camera follows it gently from above, soft morning light, no text.",
+        "aspect_ratio": "9:16",
+        "seconds": "auto",
+        "size": "auto",
+        "generate_audio": false,
+        "negative_prompt": "",
+        "retry_on_transient_failure": false,
+        "max_retries": 3,
+        "custom_model": ""
+      },
+      "color": "#23354a"
+    },
+    {
+      "id": 2,
+      "type": "PreviewAny",
+      "pos": [
+        672,
+        120
+      ],
+      "size": [
+        365,
+        128
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#28433c"
+    },
+    {
+      "id": 3,
+      "type": "NewApiQueryTasks",
+      "pos": [
+        672,
+        330
+      ],
+      "size": [
+        365,
+        146
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NewApiQueryTasks"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        20,
+        false
+      ],
+      "widgets_values_named": {
+        "api_key": "",
+        "max_items": 20,
+        "auto_retry_failed": false
+      },
+      "color": "#403853"
+    },
+    {
+      "id": 4,
+      "type": "NewApiDownloadNextVideo",
+      "pos": [
+        672,
+        558
+      ],
+      "size": [
+        365,
+        98
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NewApiDownloadNextVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "color": "#45372c"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.11,
+      "offset": [
+        -7,
+        22
+      ]
+    },
+    "frontendVersion": "1.62.4"
+  },
+  "version": 0.4
+}
